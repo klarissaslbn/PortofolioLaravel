@@ -1,0 +1,79 @@
+# Identitas Project
+name: portfolio-25562109SV26741
+
+services:
+
+  # ==========================================
+  # APPLICATION - LARAVEL
+  # ==========================================
+  app:
+    build: .
+
+    ports:
+      - "${APP_PORT:-8012}:80"
+
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - storage-data:/var/www/html/storage
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+
+  # ==========================================
+  # QUEUE WORKER
+  # ==========================================
+  queue:
+    build: .
+
+    command: php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+
+    user: www-data
+
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - storage-data:/var/www/html/storage
+
+    depends_on:
+      app:
+        condition: service_started
+
+      db:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+
+  # ==========================================
+  # DATABASE - MARIADB
+  # ==========================================
+  db:
+    image: mariadb:11.4
+
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:?DB_DATABASE belum diisi}
+      MARIADB_USER: ${DB_USERNAME:?DB_USERNAME belum diisi}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD belum diisi}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD belum diisi}
+
+    volumes:
+      - db-data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+    restart: unless-stopped
+
+
+# ==========================================
+# VOLUMES
+# ==========================================
+volumes:
+  db-data:
+  storage-data:

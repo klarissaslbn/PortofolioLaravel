@@ -1,0 +1,57 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Environment
+.env
+.env.*
+
+# Dependencies
+node_modules
+vendor
+
+# Frontend build
+public/build
+public/hot
+public/storage
+
+# Laravel cache
+bootstrap/cache/*.php
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+
+# Logs dan debugging
+storage/logs/*.log
+storage/debugbar
+storage/pail
+*.log
+
+# File upload lokal
+storage/app/public/*
+
+# Database lokal
+database/*.sqlite
+database/*.sqlite-*
+
+# Testing
+.phpunit.result.cache
+.phpunit.cache
+tests
+phpunit.xml
+
+# Editor
+.vscode
+.idea
+
+# Backup
+_backup
+
+# Kredensial
+auth.json
+storage/*.key
+
+# File sistem
+.DS_Store
+Thumbs.db
