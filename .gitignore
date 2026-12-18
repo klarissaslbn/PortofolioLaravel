@@ -22,3 +22,16 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Laravel Debugbar
+/storage/debugbar/
+
+# Backup praktikum
+/_backup/
+
+# Database lokal
+/database/*.sqlite
+/database/*.sqlite-*
+
+# Environment tambahan
+.env.*
+!.env.example
