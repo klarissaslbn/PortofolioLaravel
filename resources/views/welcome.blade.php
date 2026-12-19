@@ -430,7 +430,7 @@
 
             <p class="text-gray-400 text-sm mt-2">
 
-                Praktikum Pemrograman Web 2
+                Praktikum Pemrograman Web 2 - Laravel Portofolio
 
             </p>
 
